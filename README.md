@@ -31,7 +31,7 @@ https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt
 <div align="center">
 
 [![Открыть в Happ](https://img.shields.io/badge/Открыть_в-Happ-7c3aed?style=for-the-badge)](https://qubertuwu.github.io/whitelist/?go=happ)
-[![Скопировать](https://img.shields.io/badge/Скопировать_подписку-22d3ee?style=for-the-badge)](#-подписка)
+[![Как подключиться](https://img.shields.io/badge/Как_подключиться-22d3ee?style=for-the-badge)](#-быстрый-старт)
 
 </div>
 
@@ -120,6 +120,10 @@ flowchart LR
 Живая версия со статистикой, копированием ссылки и кнопкой запуска Happ —
 **[qubertuwu.github.io/whitelist](https://qubertuwu.github.io/whitelist/)**.
 
+<a href="https://qubertuwu.github.io/whitelist/">
+  <img src="assets/screenshot.png" alt="Дашборд Gh0st_WhiteList" width="100%">
+</a>
+
 ---
 
 ## 🏷️ Именование узлов
@@ -143,7 +147,8 @@ whitelist/
 ├── status.json               # статистика для бейджей и дашборда
 ├── index.html                # дашборд + запуск Happ (GitHub Pages)
 ├── assets/
-│   └── banner.svg            # баннер для README
+│   ├── banner.svg            # баннер для README
+│   └── screenshot.png        # превью дашборда
 ├── scripts/
 │   ├── build.py              # сборка, проверка и публикация списка
 │   └── sources.txt           # список источников конфигов
