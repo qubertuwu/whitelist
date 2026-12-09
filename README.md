@@ -83,17 +83,7 @@ https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt
 
 ## ⚡ Как это работает
 
-```mermaid
-flowchart LR
-    A[sources.txt] --> B[Сбор ссылок]
-    B --> C[Парсер конфигов]
-    C --> D[TCP-проверка]
-    D --> E{Живых ≥ 10?}
-    E -->|нет| X[Не публикуем]
-    E -->|да| F[Сортировка по пингу]
-    F --> G[list.txt + status.json]
-    G --> H[Автокоммит]
-```
+<img src="assets/pipeline.svg" alt="Пайплайн сборки: источники → парсер → TCP-проверка → отбор → публикация" width="100%">
 
 1. **Сбор** — читаем источники из [`scripts/sources.txt`](scripts/sources.txt).
 2. **Разбор** — вытаскиваем хост и порт из каждой ссылки, отбрасываем мусор.
@@ -148,6 +138,7 @@ whitelist/
 ├── index.html                # дашборд + запуск Happ (GitHub Pages)
 ├── assets/
 │   ├── banner.svg            # баннер для README
+│   ├── pipeline.svg          # схема пайплайна
 │   └── screenshot.png        # превью дашборда
 ├── scripts/
 │   ├── build.py              # сборка, проверка и публикация списка

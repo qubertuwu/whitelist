@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 268" width="1120" height="268" role="img" aria-label="Pipeline: sources → parser → TCP probe → selection → publication">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0a16"/>
+      <stop offset="1" stop-color="#120a24"/>
+    </linearGradient>
+    <linearGradient id="pline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="268" rx="20" fill="url(#pbg)"/>
+  <rect x="0.5" y="0.5" width="1119" height="267" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+
+  <text x="40" y="38" font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12" letter-spacing="2.4" fill="#8f8ba6">PIPELINE · КАЖДЫЕ 60 МИНУТ</text>
+  <rect x="40" y="48" width="1040" height="1" fill="#ffffff" fill-opacity="0.06"/>
+
+  <!-- connectors -->
+  <g stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrow)" opacity="0.85">
+    <line x1="222" y1="122" x2="252" y2="122"/>
+    <line x1="432" y1="122" x2="462" y2="122"/>
+    <line x1="642" y1="122" x2="672" y2="122"/>
+    <line x1="852" y1="122" x2="882" y2="122"/>
+  </g>
+
+  <!-- steps -->
+  <g font-family="'Segoe UI','Inter',Arial,sans-serif">
+    <g>
+      <rect x="40" y="76" width="182" height="92" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#a855f7" stroke-opacity="0.35"/>
+      <text x="62" y="106" font-size="11" letter-spacing="1.4" fill="#a78bfa">01 · СБОР</text>
+      <text x="62" y="131" font-size="17" font-weight="600" fill="#f4f2fb">sources.txt</text>
+      <text x="62" y="152" font-size="12.5" fill="#9d9ab3">публичные конфиги</text>
+    </g>
+    <g>
+      <rect x="254" y="76" width="178" height="92" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#a855f7" stroke-opacity="0.35"/>
+      <text x="276" y="106" font-size="11" letter-spacing="1.4" fill="#a78bfa">02 · РАЗБОР</text>
+      <text x="276" y="131" font-size="17" font-weight="600" fill="#f4f2fb">Парсер</text>
+      <text x="276" y="152" font-size="12.5" fill="#9d9ab3">vless · vmess · trojan · ss</text>
+    </g>
+    <g>
+      <rect x="464" y="76" width="178" height="92" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#22d3ee" stroke-opacity="0.35"/>
+      <text x="486" y="106" font-size="11" letter-spacing="1.4" fill="#67e8f9">03 · ПРОВЕРКА</text>
+      <text x="486" y="131" font-size="17" font-weight="600" fill="#f4f2fb">TCP-проба</text>
+      <text x="486" y="152" font-size="12.5" fill="#9d9ab3">120 потоков · 2.5 с</text>
+    </g>
+    <g>
+      <rect x="674" y="76" width="178" height="92" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#22d3ee" stroke-opacity="0.35"/>
+      <text x="696" y="106" font-size="11" letter-spacing="1.4" fill="#67e8f9">04 · ОТБОР</text>
+      <text x="696" y="131" font-size="17" font-weight="600" fill="#f4f2fb">Сортировка</text>
+      <text x="696" y="152" font-size="12.5" fill="#9d9ab3">пинг · ≤10 на хост</text>
+    </g>
+    <g>
+      <rect x="884" y="76" width="196" height="92" rx="14" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.5"/>
+      <text x="906" y="106" font-size="11" letter-spacing="1.4" fill="#d8b4fe">05 · ПУБЛИКАЦИЯ</text>
+      <text x="906" y="131" font-size="17" font-weight="600" fill="#ffffff">list.txt</text>
+      <text x="906" y="152" font-size="12.5" fill="#c4b5fd">+ status.json → main</text>
+    </g>
+  </g>
+
+  <g font-family="'Segoe UI','Inter',Arial,sans-serif" font-size="12.5">
+    <rect x="40" y="196" width="620" height="40" rx="10" fill="#22c55e" fill-opacity="0.07" stroke="#22c55e" stroke-opacity="0.25"/>
+    <circle cx="62" cy="216" r="4.5" fill="#22c55e"/>
+    <text x="78" y="221" fill="#b7f7cd">живых ≥ 10 → публикуем новый список</text>
+
+    <rect x="676" y="196" width="404" height="40" rx="10" fill="#f87171" fill-opacity="0.06" stroke="#f87171" stroke-opacity="0.22"/>
+    <circle cx="698" cy="216" r="4.5" fill="#f87171"/>
+    <text x="714" y="221" fill="#fecaca">меньше 10 → сборка отменяется</text>
+  </g>
+</svg>
