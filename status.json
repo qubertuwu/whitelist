@@ -1,1 +1,11 @@
-{"count": "295 \u0440\u0430\u0431\u043e\u0447\u0438\u0445"}
+{
+  "count": 56,
+  "updated": "2026-12-09T09:16:38Z",
+  "avg_ping": 53,
+  "fastest_ping": 16,
+  "protocols": {
+    "vless": 56
+  },
+  "candidates": 118,
+  "sources": 2
+}

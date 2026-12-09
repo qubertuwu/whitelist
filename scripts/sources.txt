@@ -1,0 +1,8 @@
+# Источники конфигураций — один URL на строку.
+# Строки, начинающиеся с '#', игнорируются. Файл читает scripts/build.py.
+
+# Общий список белых CIDR для РФ (vless / vmess / trojan / ss)
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+
+# Дополнительный облегчённый список vless
+https://raw.githubusercontent.com/zieng2/wl/main/vless_lite.txt

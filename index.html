@@ -1,86 +1,315 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Opening Happ…</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
-      padding: 24px;
-      line-height: 1.5;
-      text-align: center;
-    }
-    .box {
-      max-width: 720px;
-      margin: auto;
-    }
-    .muted {
-      opacity: .7;
-      margin-bottom: 20px;
-    }
-    .btn {
-      display: inline-block;
-      padding: .6rem 1.2rem;
-      border-radius: .6rem;
-      border: 1px solid #ccc;
-      text-decoration: none;
-      color: #333;
-      background: #f9f9f9;
-      margin: 5px;
-    }
-    .btn:hover {
-      background: #eee;
-    }
-  </style>
-</head>
-<body>
-<div class="box">
-  <h1>Открываем Happ…</h1>
-  <p class="muted">Если приложение не открылось автоматически — нажмите кнопку ниже.</p>
-  <p><a id="open" class="btn" href="#" rel="noopener">Открыть в Happ</a></p>
-  <p><a id="store" class="btn" href="#" rel="noopener" style="display:none">Открыть магазин</a></p>
-</div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07070f">
+<title>Gh0st_WhiteList — проверенные VPN-конфиги</title>
+<meta name="description" content="Агрегатор проверенных VPN-конфигов vless, vmess, trojan и shadowsocks с автообновлением каждый час.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32a24 24 0 0 1 48 0v22l-8-6-8 7-8-7-8 7-8-6-8 6z' fill='%23c4b5fd'/%3E%3Ccircle cx='24' cy='32' r='3.5' fill='%2307070f'/%3E%3Ccircle cx='40' cy='32' r='3.5' fill='%2307070f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07070f;
+    --panel:rgba(255,255,255,.045);
+    --stroke:rgba(255,255,255,.10);
+    --text:#f4f2fb;
+    --muted:#9d9ab3;
+    --purple:#a855f7;
+    --violet:#7c3aed;
+    --cyan:#22d3ee;
+    --green:#22c55e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(168,85,247,.20), transparent 60%),
+      radial-gradient(800px 500px at 0% 10%, rgba(34,211,238,.10), transparent 55%),
+      radial-gradient(700px 500px at 50% 110%, rgba(124,58,237,.14), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Ubuntu,Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 0%,#000 30%,transparent 75%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:28px 20px 64px}
 
-<script>
-  // Ваша новая ссылка
-  const RAW = "happ://crypt5/rkwiOzCGNGlGfVy12o157AslZW40pykjOTOtFpaud3N2MfPEqOE6sTpu5MPCWyQjBRqSb0Epn82ajZwjGYBvOHcIEyXCqv72siKpS5WkjVXFZkRxGYWxPNku6WXDkrl5v3C2QwMNXJjgPtApaZkN9vG6rflvr73F99+P/dIz==6Qq1cMSsCWos2OInBMI3M0GULrclgfAIWhUIn3f3mP/oVYqivFhioJGupLPdIHSdQYqJtL7YIVGAbPH5JjkrMnQFF/omE5PBR2IYg2DFV+yiHD0V7ZoASpztZb+1pw0oBbfLK3ZS8cHIuWAbho4pehzyvrHkpCaoIpNmh0iYUYjSj7VTVT+EZnrHzIh/IEicXl2PvJOm5prmdWfAopqIqbgwozQuZp4qe5HmKHm5hDZVXMmKwii7ur+Q9hescJtFaH9ZZ79KwtSESeIsu8IUVrIosB1a7Ak7KWbJzK2CG14AWsn0hjMwJ5gOq0a0i+046CNtKPPaT81pUZQ+rV1jiymdm7V+X88lTIvndcv4UxO6Ukt9SD00nJvR1L2iTjJEQlW2iGZ1dg3UqrEWsENvBiw8MINQY++aFiXl9wh85cz0T5P6Jeb6z3ty9D9+rpcZNfcp2910bp/G1MME+yVOgm/VQOkk2X7QhPhlQKuB5Mhe5hXBdBx1EdmatQC+bs/nLszipdv/R7XB7o8JXGTdcqBY6/oMTZGCHSvaoA9AqGBwsKzg9mLpVgZMoDPq+2KH5MjiBXM3V7/DjofuNR4C5TFKAjEELfi/sC3cvGRU8aFeeJpy8xXaDKtzeoykdynIgxczD18UxKDLrstybdS9HRd0HP7IoMNi0qRtpQv/jz4=QOggxl";
-  
-  const ua = navigator.userAgent || '';
-  const isAndroid = /Android/i.test(ua);
-  const openBtn = document.getElementById('open');
-  const storeBtn = document.getElementById('store');
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit}
+  .brand svg{width:44px;height:44px;filter:drop-shadow(0 0 14px rgba(168,85,247,.45))}
+  .brand b{font-size:19px;letter-spacing:.2px}
+  .brand span{display:block;font-size:12px;color:var(--muted);letter-spacing:.4px}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:14px;padding:8px 13px;border-radius:999px;
+    border:1px solid transparent;transition:.18s;
+  }
+  nav a:hover{color:var(--text);background:var(--panel);border-color:var(--stroke)}
 
-  // Проверка корректности ссылки (теперь для crypt5)
-  if (!/^happ:\/\/crypt5\//i.test(RAW)) {
-    document.body.innerHTML = '<p style="color:#c00; margin-top:50px;">Неверная ссылка.</p>';
-    throw 0;
+  .hero{text-align:center;padding:20px 0 6px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#c9c4dd;
+    border:1px solid var(--stroke);background:var(--panel);padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .dot.off{background:#f87171;box-shadow:0 0 10px #f87171}
+  h1{
+    margin:0 0 14px;font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-1.4px;
+    background:linear-gradient(100deg,#fff 20%,#d8b4fe 55%,#67e8f9 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{max-width:620px;margin:0 auto 30px;color:var(--muted);font-size:16.5px}
+  .lead code{color:#d8b4fe;background:rgba(168,85,247,.10);padding:1px 6px;border-radius:6px;font-size:.92em}
+
+  .glass{
+    background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
 
-  const PLAY = 'https://play.google.com/store/apps/details?id=com.happproxy';
-  const APPSTORE = 'https://apps.apple.com/app/id6504287215';
-  
-  const payload = RAW.replace(/^happ:\/\//i, '');
-  const INTENT = 'intent://' + payload + '#Intent;scheme=happ;package=com.happproxy;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  .subbox{padding:8px;display:flex;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto 14px}
+  .subbox code{
+    flex:1 1 320px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    padding:13px 15px;font-size:13.5px;color:#cfc9e6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:rgba(0,0,0,.28);border-radius:12px;border:1px solid rgba(255,255,255,.06);
+  }
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;text-decoration:none;
+    font:inherit;font-size:14.5px;font-weight:600;padding:12px 20px;border-radius:12px;transition:.18s;
+  }
+  .btn.primary{background:linear-gradient(120deg,var(--violet),var(--purple));color:#fff;box-shadow:0 10px 30px -12px rgba(168,85,247,.8)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 14px 36px -12px rgba(168,85,247,.95)}
+  .btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--stroke)}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .btn svg{width:17px;height:17px}
 
-  // Настройка ссылок
-  openBtn.href = isAndroid ? INTENT : RAW;
-  storeBtn.href = isAndroid ? PLAY : APPSTORE;
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:46px}
+  .stat{padding:18px 20px}
+  .stat .k{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .stat .v{font-size:30px;font-weight:700;letter-spacing:-.8px;line-height:1.1}
+  .stat .v small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .stat .v.grad{background:linear-gradient(90deg,#d8b4fe,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  // Показываем кнопку магазина для iOS (как в оригинале)
-  if (!isAndroid) storeBtn.style.display = 'inline-block';
+  section{margin-bottom:54px}
+  h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--stroke),transparent)}
 
-  // Попытка автоматического перехода
-  let cancelled = false;
-  ['visibilitychange', 'pagehide', 'blur'].forEach(ev => {
-    window.addEventListener(ev, () => { cancelled = true; }, { once: true });
+  .clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .client{padding:16px 18px;transition:.18s;text-decoration:none;color:inherit}
+  .client:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.45);background:rgba(168,85,247,.07)}
+  .client b{display:block;font-size:15px;margin-bottom:3px}
+  .client span{font-size:12.5px;color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .step{padding:18px 20px}
+  .step .n{font-size:12px;font-weight:700;color:#d8b4fe;letter-spacing:1px;margin-bottom:8px}
+  .step p{margin:0;font-size:13.5px;color:var(--muted)}
+  .step b{color:var(--text)}
+
+  footer{border-top:1px solid var(--stroke);padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  footer a{color:#c4b5fd;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);z-index:20;
+    background:#16121f;border:1px solid rgba(168,85,247,.45);color:#f4f2fb;
+    padding:11px 20px;border-radius:12px;font-size:14px;box-shadow:0 18px 40px -18px #000;transition:.28s;
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:560px){
+    header{justify-content:center}
+    nav{justify-content:center}
+    .stat .v{font-size:25px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://github.com/qubertuwu/whitelist" target="_blank" rel="noopener">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 30a24 24 0 0 1 48 0v24l-8-6-8 7-8-7-8 7-8-6-8 6z" fill="#c4b5fd"/>
+        <circle cx="24" cy="31" r="3.6" fill="#07070f"/>
+        <circle cx="40" cy="31" r="3.6" fill="#07070f"/>
+      </svg>
+      <span><b>Gh0st_WhiteList</b><span>verified configs · hourly refresh</span></span>
+    </a>
+    <nav>
+      <a href="#subscribe">Подписка</a>
+      <a href="#clients">Клиенты</a>
+      <a href="#how">Как это работает</a>
+      <a href="https://t.me/whitelistGh0st" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="pill"><span class="dot" id="live"></span><span id="pillText">проверяем статус…</span></div>
+      <h1>Интернет без лишних стен</h1>
+      <p class="lead">
+        Проверенные <code>vless</code>, <code>vmess</code>, <code>trojan</code> и <code>ss</code>-конфиги.
+        Каждый час список пересобирается: мёртвые узлы удаляются, живые сортируются по пингу.
+      </p>
+    </div>
+
+    <div id="subscribe" class="glass subbox">
+      <code id="subUrl">https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt</code>
+      <button class="btn primary" id="copy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+        Скопировать
+      </button>
+    </div>
+
+    <div class="actions">
+      <a class="btn ghost" id="happ" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        Открыть в Happ
+      </a>
+      <a class="btn ghost" href="https://github.com/qubertuwu/whitelist" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="glass stat"><div class="k">Живых узлов</div><div class="v grad" id="sNodes">—</div></div>
+      <div class="glass stat"><div class="k">Средний пинг</div><div class="v" id="sAvg">—<small> мс</small></div></div>
+      <div class="glass stat"><div class="k">Лучший пинг</div><div class="v" id="sFast">—<small> мс</small></div></div>
+      <div class="glass stat"><div class="k">Обновлено</div><div class="v" id="sTime" style="font-size:19px;padding-top:7px">—</div></div>
+    </div>
+
+    <section id="clients">
+      <h2>Клиенты</h2>
+      <div class="clients">
+        <a class="glass client" href="https://www.happ.su/" target="_blank" rel="noopener"><b>Happ</b><span>Android · iOS · Desktop</span></a>
+        <a class="glass client" href="https://github.com/2dust/v2rayNG" target="_blank" rel="noopener"><b>v2rayNG</b><span>Android</span></a>
+        <a class="glass client" href="https://github.com/hiddify/hiddify-app" target="_blank" rel="noopener"><b>Hiddify</b><span>Все платформы</span></a>
+        <a class="glass client" href="https://github.com/MatsuriDayo/NekoBoxForAndroid" target="_blank" rel="noopener"><b>NekoBox</b><span>Android</span></a>
+        <a class="glass client" href="https://apps.apple.com/app/shadowrocket/id932747118" target="_blank" rel="noopener"><b>Shadowrocket</b><span>iOS</span></a>
+        <a class="glass client" href="https://apps.apple.com/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener"><b>V2Box</b><span>iOS · macOS</span></a>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Как это работает</h2>
+      <div class="steps">
+        <div class="glass step"><div class="n">01 · СБОР</div><p>Читаем <b>sources.txt</b> и забираем публичные конфиги.</p></div>
+        <div class="glass step"><div class="n">02 · ПРОВЕРКА</div><p>TCP-подключение в <b>120 потоков</b>, таймаут 2.5 секунды.</p></div>
+        <div class="glass step"><div class="n">03 · ОТБОР</div><p>Сортировка по пингу, не более <b>10</b> узлов на один хост.</p></div>
+        <div class="glass step"><div class="n">04 · ПУБЛИКАЦИЯ</div><p>Бот коммитит <b>list.txt</b> и <b>status.json</b>.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>MIT © 2026 qubertuwu · конфиги принадлежат их владельцам</span>
+    <span><a href="https://t.me/whitelistGh0st" target="_blank" rel="noopener">Telegram</a> · <a href="https://github.com/qubertuwu/whitelist" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var RAW = "happ://crypt5/rkwiOzCGNGlGfVy12o157AslZW40pykjOTOtFpaud3N2MfPEqOE6sTpu5MPCWyQjBRqSb0Epn82ajZwjGYBvOHcIEyXCqv72siKpS5WkjVXFZkRxGYWxPNku6WXDkrl5v3C2QwMNXJjgPtApaZkN9vG6rflvr73F99+P/dIz==6Qq1cMSsCWos2OInBMI3M0GULrclgfAIWhUIn3f3mP/oVYqivFhioJGupLPdIHSdQYqJtL7YIVGAbPH5JjkrMnQFF/omE5PBR2IYg2DFV+yiHD0V7ZoASpztZb+1pw0oBbfLK3ZS8cHIuWAbho4pehzyvrHkpCaoIpNmh0iYUYjSj7VTVT+EZnrHzIh/IEicXl2PvJOm5prmdWfAopqIqbgwozQuZp4qe5HmKHm5hDZVXMmKwii7ur+Q9hescJtFaH9ZZ79KwtSESeIsu8IUVrIosB1a7Ak7KWbJzK2CG14AWsn0hjMwJ5gOq0a0i+046CNtKPPaT81pUZQ+rV1jiymdm7V+X88lTIvndcv4UxO6Ukt9SD00nJvR1L2iTjJEQlW2iGZ1dg3UqrEWsENvBiw8MINQY++aFiXl9wh85cz0T5P6Jeb6z3ty9D9+rpcZNfcp2910bp/G1MME+yVOgm/VQOkk2X7QhPhlQKuB5Mhe5hXBdBx1EdmatQC+bs/nLszipdv/R7XB7o8JXGTdcqBY6/oMTZGCHSvaoA9AqGBwsKzg9mLpVgZMoDPq+2KH5MjiBXM3V7/DjofuNR4C5TFKAjEELfi/sC3cvGRU8aFeeJpy8xXaDKtzeoykdynIgxczD18UxKDLrstybdS9HRd0HP7IoMNi0qRtpQv/jz4=QOggxl";
+  var SUB = "https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt";
+  var STATUS = "https://raw.githubusercontent.com/qubertuwu/whitelist/main/status.json";
+  var PLAY = "https://play.google.com/store/apps/details?id=com.happproxy";
+  var APPSTORE = "https://apps.apple.com/app/id6504287215";
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+
+  var happHref = RAW;
+  if (isAndroid && /^happ:\/\//i.test(RAW)) {
+    var payload = RAW.replace(/^happ:\/\//i, "");
+    happHref = "intent://" + payload + "#Intent;scheme=happ;package=com.happproxy;S.browser_fallback_url=" +
+      encodeURIComponent(PLAY) + ";end";
+  }
+  document.getElementById("happ").href = happHref;
+
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); }
+      catch (e) { reject(e); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  document.getElementById("copy").addEventListener("click", function(){
+    copyText(SUB).then(function(){ say("Ссылка скопирована ✓"); },
+                        function(){ say("Не удалось скопировать — выделите вручную"); });
   });
 
-  setTimeout(() => {
-    if (!cancelled) {
-      window.location.href = openBtn.href;
-    }
-  }, 80);
+  function fmtPing(v){ return (v == null) ? "—" : v; }
+
+  function relative(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "—";
+    var diff = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diff < 90) return "только что";
+    if (diff < 3600) return Math.round(diff / 60) + " мин назад";
+    if (diff < 86400) return Math.round(diff / 3600) + " ч назад";
+    return d.toLocaleDateString("ru-RU", { day:"numeric", month:"short" });
+  }
+
+  fetch(STATUS + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(s){
+      document.getElementById("sNodes").textContent = s.count;
+      document.getElementById("sAvg").innerHTML = fmtPing(s.avg_ping) + "<small> мс</small>";
+      document.getElementById("sFast").innerHTML = fmtPing(s.fastest_ping) + "<small> мс</small>";
+      document.getElementById("sTime").textContent = relative(s.updated);
+      document.getElementById("sTime").title = s.updated || "";
+      document.getElementById("pillText").textContent =
+        s.count + " узлов онлайн · обновление каждый час";
+      document.getElementById("live").classList.remove("off");
+    })
+    .catch(function(){
+      document.getElementById("live").classList.add("off");
+      document.getElementById("pillText").textContent = "статистика недоступна · подписка работает";
+      document.getElementById("sNodes").textContent = "—";
+    });
+
+  if (/[?&]go=happ\b/.test(location.search)) {
+    setTimeout(function(){ location.href = happHref; }, 260);
+  }
+})();
 </script>
 </body>
 </html>

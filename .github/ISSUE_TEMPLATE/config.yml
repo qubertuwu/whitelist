@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram-канал
+    url: https://t.me/whitelistGh0st
+    about: Свежие конфиги, обновления и быстрые ответы.
+  - name: Вопрос по настройке
+    url: https://github.com/qubertuwu/whitelist#-быстрый-старт
+    about: Инструкции для Happ, v2rayNG, Hiddify и других клиентов.

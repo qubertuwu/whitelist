@@ -1,0 +1,69 @@
+name: Bug report
+description: Узел не работает, список пустой или что-то сломалось
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Чем больше деталей — тем быстрее разберёмся.
+        Пожалуйста, не вставляйте сюда свои приватные ключи и пароли.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Опишите проблему и что вы ожидали увидеть.
+      placeholder: Например — после обновления подписки все узлы показывают таймаут.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: Клиент
+      options:
+        - Happ
+        - v2rayNG
+        - Hiddify
+        - NekoBox
+        - Shadowrocket
+        - V2Box
+        - Streisand
+        - Другой
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Платформа и версия
+      placeholder: Android 14 / iOS 17.4 / Windows 11 …
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Узел
+      description: Номер из названия, например «🇩🇪 Gh0st_WhiteList #7».
+      placeholder: "🇷🇺 Gh0st_WhiteList #12"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи / скриншоты
+      description: Если есть — приложите текст ошибки.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я обновил подписку перед проверкой
+          required: true
+        - label: Я попробовал другой узел из списка
+          required: true
+        - label: В отчёте нет моих приватных ключей
+          required: true
