@@ -85,14 +85,14 @@ https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt
 
 ```mermaid
 flowchart LR
-    A["📚 scripts/sources.txt"] --> B["Сбор ссылок"]
-    B --> C["Парсер<br/>vless · vmess · trojan · ss"]
-    C --> D["TCP-проба<br/>120 потоков · таймаут 2.5 с"]
-    D --> E{"Живых ≥ 10?"}
-    E -- "нет" --> X["🛑 Стоп<br/>старый список не трогаем"]
-    E -- "да" --> F["Сортировка по пингу<br/>≤ 10 узлов на один хост"]
-    F --> G["list.txt + status.json"]
-    G --> H["🤖 Автокоммит в main"]
+    A[sources.txt] --> B[Сбор ссылок]
+    B --> C[Парсер конфигов]
+    C --> D[TCP-проверка]
+    D --> E{Живых ≥ 10?}
+    E -->|нет| X[Не публикуем]
+    E -->|да| F[Сортировка по пингу]
+    F --> G[list.txt + status.json]
+    G --> H[Автокоммит]
 ```
 
 1. **Сбор** — читаем источники из [`scripts/sources.txt`](scripts/sources.txt).
