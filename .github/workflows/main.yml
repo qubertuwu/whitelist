@@ -1,4 +1,4 @@
-name: Update My Configs
+name: Update Gh0st_WhiteList
 
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
           res.sort(key=lambda x: x[1])
 
           tg_channel = "https://t.me/whitelistGh0st"
-          repo_url = "https://github.com"
+          repo_url = "https://github.com/qubertuwu/whitelist"
           
           final = []
           info_label = f"📢 TG: @whitelistGh0st | {len(res)} Online"
