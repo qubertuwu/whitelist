@@ -1,11 +1,11 @@
 {
-  "count": 156,
-  "updated": "2026-12-20T23:09:08Z",
-  "avg_ping": 202,
-  "fastest_ping": 1,
+  "count": 173,
+  "updated": "2026-12-21T04:30:51Z",
+  "avg_ping": 177,
+  "fastest_ping": 23,
   "protocols": {
-    "vless": 156
+    "vless": 173
   },
-  "candidates": 173,
+  "candidates": 183,
   "sources": 2
 }
