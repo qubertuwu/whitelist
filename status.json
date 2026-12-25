@@ -1,8 +1,8 @@
 {
   "count": 44,
-  "updated": "2026-12-25T19:37:17Z",
-  "avg_ping": 178,
-  "fastest_ping": 5,
+  "updated": "2026-12-25T23:44:45Z",
+  "avg_ping": 95,
+  "fastest_ping": 2,
   "protocols": {
     "vless": 44
   },
